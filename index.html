@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Philip Paul James — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #f5f0e8;
+      --surface:   #ede7d9;
+      --border:    #d6cdbf;
+      --brown:     #5c3d2e;
+      --brown-lt:  #7a5240;
+      --tan:       #a07850;
+      --tan-lt:    #c4a07a;
+      --text:      #1e1812;
+      --muted:     #6b5f52;
+      --sans:      'Plus Jakarta Sans', sans-serif;
+      --mono:      'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.3rem 5rem;
+      border-bottom: 1px solid transparent;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    nav.scrolled {
+      background: rgba(245,240,232,0.96);
+      backdrop-filter: blur(10px);
+      border-color: var(--border);
+    }
+    .nav-name {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--brown); }
+
+    /* ── HERO ─────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: flex-end;
+      padding: 0 5rem 6rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-inner { max-width: 860px; }
+    .hero-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--bg);
+      outline: 2px solid var(--tan);
+      margin-bottom: 2rem;
+      background: var(--surface);
+      opacity: 0;
+      animation: rise 0.6s 0.1s ease forwards;
+    }
+    .hero-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .hero-avatar-placeholder {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+    }
+    h1 {
+      font-size: clamp(3rem, 6vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      opacity: 0;
+      animation: rise 0.7s 0.3s ease forwards;
+    }
+    h1 span { color: var(--tan); }
+    .hero-bio {
+      margin-top: 1.8rem;
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 500px;
+      line-height: 1.8;
+      font-weight: 400;
+      opacity: 0;
+      animation: rise 0.7s 0.55s ease forwards;
+    }
+    .hero-ctas {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: rise 0.6s 0.75s ease forwards;
+    }
+    .btn-solid {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      background: var(--brown);
+      color: var(--bg);
+      border: 1px solid var(--brown);
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-solid:hover { background: var(--brown-lt); border-color: var(--brown-lt); }
+    .btn-outline {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.85rem 2rem;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      display: inline-block;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--brown); color: var(--brown); }
+
+    /* ── SECTION SHELL ────────────────────────────────────── */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 5rem;
+    }
+    .wrap + .wrap { border-top: 1px solid var(--border); }
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      color: var(--tan);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+    }
+    h2 span { color: var(--tan); font-weight: 300; }
+
+    .hero-avatar {
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--bg);
+      outline: 2px solid var(--tan);
+      margin-bottom: 2rem;
+      background: var(--surface);
+      opacity: 0;
+      animation: rise 0.6s 0.1s ease forwards;
+    }
+    .hero-avatar img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+    }
+    .hero-avatar-placeholder {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+    }
+
+    /* ── HERO TEXT ────────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.85;
+      margin-bottom: 1rem;
+    }
+    .about-text p strong { color: var(--text); font-weight: 600; }
+
+    /* Profile card */
+    .profile-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .profile-meta { padding: 1.5rem; }
+    .pc-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.1rem; }
+    .pc-role {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--tan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .profile-row {
+      display: flex; gap: 0.5rem; align-items: baseline;
+      padding: 0.55rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .pr-key {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--tan);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      width: 82px;
+      flex-shrink: 0;
+    }
+    .pr-val { color: var(--muted); }
+    .pr-val a { color: var(--brown); text-decoration: none; }
+    .pr-val a:hover { text-decoration: underline; }
+
+    /* ── SKILLS ───────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .skill-item {
+      background: var(--bg);
+      padding: 1.6rem 1.8rem;
+      transition: background 0.2s;
+    }
+    .skill-item:hover { background: var(--surface); }
+    .si-name { font-size: 0.97rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .si-detail { font-family: var(--mono); font-size: 0.67rem; color: var(--muted); line-height: 1.55; }
+    .si-bar { height: 2px; background: var(--border); margin-top: 1rem; overflow: hidden; }
+    .si-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--brown), var(--tan));
+      width: 0;
+      transition: width 0.9s ease;
+    }
+    .skill-item.animate .si-fill { width: var(--w); }
+
+    /* ── PROJECTS ─────────────────────────────────────────── */
+    .project-block {
+      border: 1px solid var(--border);
+      margin-bottom: 1px;
+      background: var(--bg);
+      overflow: hidden;
+      transition: border-color 0.25s;
+    }
+    .project-block:hover { border-color: var(--tan-lt); }
+
+    .proj-shots {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+      height: 220px;
+    }
+    .proj-shots.four { grid-template-columns: repeat(4, 1fr); }
+    .proj-shots.two  { grid-template-columns: repeat(2, 1fr); }
+
+    .ss-cell {
+      background: var(--surface);
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 0.45rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .ss-cell img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .ss-cell .ss-name {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--tan);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .ss-cell .ss-hint {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      color: var(--brown);
+      opacity: 0.4;
+      border: 1px dashed var(--brown);
+      padding: 0.18rem 0.55rem;
+    }
+
+    .proj-body {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3.5rem;
+      padding: 2.5rem 2.8rem;
+      align-items: start;
+    }
+    .proj-flag {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--tan);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.7rem;
+    }
+    .proj-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.25rem;
+    }
+    .proj-sub {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      color: var(--tan);
+      margin-bottom: 1.1rem;
+    }
+    .proj-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .proj-links { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+    .proj-features { list-style: none; margin-bottom: 0; }
+    .proj-features li {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; gap: 0.7rem;
+    }
+    .proj-features li::before { content: '—'; color: var(--tan-lt); flex-shrink: 0; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1.2rem; }
+    .ptag {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--brown);
+      border: 1px solid rgba(92,61,46,0.2);
+      padding: 0.18rem 0.58rem;
+      background: rgba(92,61,46,0.04);
+    }
+
+    /* ── CREDENTIALS ──────────────────────────────────────── */
+    .creds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+    .cred-card {
+      background: var(--bg);
+      padding: 1.6rem 1.8rem;
+      transition: background 0.2s;
+    }
+    .cred-card:hover { background: var(--surface); }
+    .cred-date {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      color: var(--tan);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.45rem;
+    }
+    .cred-name { font-size: 0.97rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .cred-issuer { font-family: var(--mono); font-size: 0.65rem; color: var(--brown); }
+
+    /* ── CONTACT ──────────────────────────────────────────── */
+    #contact {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .contact-wrap {
+      max-width: 1100px; margin: 0 auto;
+      padding: 6rem 5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-lead {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .contact-lead span { color: var(--tan); font-weight: 300; }
+    .contact-note { font-size: 0.93rem; color: var(--muted); line-height: 1.8; margin-bottom: 2rem; }
+    .contact-items { display: flex; flex-direction: column; }
+    .contact-item {
+      display: flex; align-items: center;
+      text-decoration: none;
+      padding: 1.1rem 0;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+      transition: color 0.2s;
+    }
+    .contact-item:last-child { border-bottom: 1px solid var(--border); }
+    .contact-item:hover { color: var(--brown); }
+    .ci-type {
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--tan);
+      width: 76px;
+      flex-shrink: 0;
+    }
+    .ci-val { font-size: 0.92rem; flex: 1; }
+    .ci-arr { font-family: var(--mono); color: var(--brown); opacity: 0; transition: opacity 0.2s; }
+    .contact-item:hover .ci-arr { opacity: 1; }
+
+    /* ── FOOTER ───────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ft { font-family: var(--mono); font-size: 0.66rem; color: var(--tan); }
+
+    /* ── ANIMATIONS ───────────────────────────────────────── */
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 880px) {
+      nav { padding: 1.1rem 1.5rem; }
+      .nav-links { display: none; }
+      #hero { padding: 0 1.5rem 5rem; }
+      .wrap, .contact-wrap, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .about-grid, .proj-body, .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .proj-shots { height: 180px; }
+      .proj-shots.four { grid-template-columns: repeat(2, 1fr); }
+      .proj-body { padding: 2rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-name">Philip Paul James</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-avatar">
+      <!--
+      ══════════════════════════════════════════════════
+      PROFILE PHOTO — HOW TO ADD IT
+      ══════════════════════════════════════════════════
+      1. Save your LinkedIn photo as  photo.jpg
+         in the same folder as index.html
+      2. Delete the hero-avatar-placeholder div below
+      3. Uncomment this line:
+         <img src="photo.jpg" alt="Philip Paul James" />
+      ══════════════════════════════════════════════════
+      -->
+      <!-- <img src="photo.jpg" alt="Philip Paul James" /> -->
+      <div class="hero-avatar-placeholder"></div>
+    </div>
+    <h1>Philip Paul<br/><span>James</span></h1>
+    <p class="hero-bio">
+      Final year BSc Computer Science &amp; Cybersecurity student at Loyola Academy, Hyderabad.
+      Building security tooling, automated audit systems, and full-stack web applications.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-solid">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<div class="wrap" id="about">
+  <p class="sec-label reveal">About</p>
+  <h2 class="reveal">Who I <span>Am</span></h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>I'm a final-year <strong>Computer Science &amp; Cybersecurity</strong> student at Loyola Academy, Hyderabad, building production-grade security tools and full-stack applications.</p>
+      <p>My major project <strong>AuditFlow</strong> is an automated security audit engine that executes 20–25 compliance checks per host, scanning 8–12 systems per hour across SSH misconfigurations, open ports, firewall rules, and password policy — with full PDF report generation.</p>
+      <p><strong>BotSentinel</strong> is a bot detection system combining machine learning with live OSINT via the Twitter API — 15 behavioural features fed into an ensemble classifier achieving 94.7% accuracy on 4,000 synthetic profiles.</p>
+      <p>Seeking a <strong>SOC Analyst or Security Engineer</strong> role to apply skills in threat detection, vulnerability assessment, and incident response.</p>
+    </div>
+    <div>
+      <div class="profile-card">
+        <div class="profile-meta">
+          <div class="pc-name">Philip Paul James</div>
+          <div class="pc-role">BSc CS &amp; Cybersecurity</div>
+          <div class="profile-row"><span class="pr-key">Location</span><span class="pr-val">Hyderabad, India</span></div>
+          <div class="profile-row"><span class="pr-key">Institution</span><span class="pr-val">Loyola Academy</span></div>
+          <div class="profile-row"><span class="pr-key">Graduating</span><span class="pr-val">May 2026</span></div>
+          <div class="profile-row"><span class="pr-key">Email</span><span class="pr-val"><a href="mailto:phillippauljames@gmail.com">phillippauljames@gmail.com</a></span></div>
+          <div class="profile-row"><span class="pr-key">Phone</span><span class="pr-val">+91 70755 94186</span></div>
+          <div class="profile-row"><span class="pr-key">GitHub</span><span class="pr-val"><a href="https://github.com/phillippauljames-code" target="_blank">phillippauljames-code</a></span></div>
+          <div class="profile-row"><span class="pr-key">LinkedIn</span><span class="pr-val"><a href="https://linkedin.com/in/philippauljames" target="_blank">philippauljames</a></span></div>
+        </div><!-- /profile-meta -->
+      </div><!-- /profile-card -->
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="wrap" id="skills">
+  <p class="sec-label reveal">Skills</p>
+  <h2 class="reveal">Technical <span>Expertise</span></h2>
+  <div class="skills-grid reveal" id="skills-grid">
+    <div class="skill-item" style="--w:90%">
+      <div class="si-name">Python</div>
+      <div class="si-detail">System scripting, automation, security tooling, async processing</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:85%">
+      <div class="si-name">Flask &amp; REST APIs</div>
+      <div class="si-detail">Web framework, Jinja2 templating, concurrent job handling</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:82%">
+      <div class="si-name">Cybersecurity</div>
+      <div class="si-detail">CIS/NIST, SSH hardening, OWASP Top 10, penetration testing, Burpsuite</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:76%">
+      <div class="si-name">Machine Learning</div>
+      <div class="si-detail">Scikit-learn, ensemble classifiers, feature engineering, model evaluation</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:85%">
+      <div class="si-name">Linux &amp; Docker</div>
+      <div class="si-detail">Ubuntu/Debian admin, shell scripting, containerisation, networking</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:75%">
+      <div class="si-name">Cryptography</div>
+      <div class="si-detail">AES-128 (Fernet), PBKDF2-HMAC-SHA256, TOTP 2FA implementation</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:80%">
+      <div class="si-name">Frontend &amp; JavaScript</div>
+      <div class="si-detail">HTML5, CSS3, JavaScript, Bootstrap 5, responsive UI design</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+    <div class="skill-item" style="--w:70%">
+      <div class="si-name">Databases</div>
+      <div class="si-detail">MySQL, MongoDB, SQLite — schema design and query optimisation</div>
+      <div class="si-bar"><div class="si-fill"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="wrap" id="projects">
+  <p class="sec-label reveal">Projects</p>
+  <h2 class="reveal">What I've <span>Built</span></h2>
+
+  <!-- AUDITFLOW -->
+  <div class="project-block reveal">
+    <!--
+    ══════════════════════════════════════════════════════════════
+    AUDITFLOW SCREENSHOTS
+    ══════════════════════════════════════════════════════════════
+    1. Create a folder called  screenshots/  next to index.html
+    2. Save your screenshots there as PNG or JPG
+    3. In each ss-cell, uncomment the <img> tag and set the src
+
+    Suggested names & content:
+      auditflow-dashboard.png  →  main dashboard / scan history
+      auditflow-scan.png       →  new scan form
+      auditflow-results.png    →  results with risk scoring
+      auditflow-report.png     →  PDF report view
+
+    Example (do this for each cell):
+      <img src="screenshots/auditflow-dashboard.png" alt="Dashboard" />
+    ══════════════════════════════════════════════════════════════
+    -->
+    <div class="proj-shots four">
+      <div class="ss-cell">
+        <!-- <img src="screenshots/auditflow-dashboard.png" alt="Dashboard" /> -->
+        <span class="ss-name">Dashboard</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+      <div class="ss-cell">
+        <!-- <img src="screenshots/auditflow-scan.png" alt="New Scan" /> -->
+        <span class="ss-name">New Scan</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+      <div class="ss-cell">
+        <!-- <img src="screenshots/auditflow-results.png" alt="Results" /> -->
+        <span class="ss-name">Scan Results</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+      <div class="ss-cell">
+        <!-- <img src="screenshots/auditflow-report.png" alt="PDF Report" /> -->
+        <span class="ss-name">PDF Report</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div>
+        <div class="proj-flag">Featured — Final Year Major Project</div>
+        <div class="proj-title">AuditFlow</div>
+        <div class="proj-sub">v1.0.0 &nbsp;·&nbsp; 2024 – Present</div>
+        <p class="proj-desc">
+          Automated security configuration and audit engine. Scans local and remote Linux systems
+          against 24 CIS/NIST-aligned rules, scoring compliance across SSH hardening, firewall rules,
+          open ports, password policy, and running services — with full PDF and HTML report export.
+        </p>
+        <div class="proj-links">
+          <a href="https://github.com/phillippauljames-code/auditflow" class="btn-solid" target="_blank">GitHub →</a>
+          <a href="#contact" class="btn-outline">Enquire</a>
+        </div>
+      </div>
+      <div>
+        <ul class="proj-features">
+          <li>24 CIS/NIST rules via YAML rule engine</li>
+          <li>Local + SSH remote scanning via Paramiko</li>
+          <li>CRITICAL / HIGH / MEDIUM / LOW risk scoring</li>
+          <li>PDF &amp; HTML report export (wkhtmltopdf)</li>
+          <li>8–12 systems/hour with concurrent threading</li>
+          <li>Docker vulnerable test target included</li>
+          <li>Dark/light mode UI, full scan history</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Flask</span>
+          <span class="ptag">Paramiko</span>
+          <span class="ptag">Docker</span>
+          <span class="ptag">Linux</span>
+          <span class="ptag">YAML</span>
+          <span class="ptag">wkhtmltopdf</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTSENTINEL -->
+  <div class="project-block reveal">
+    <!--
+    ══════════════════════════════════════════════════════════════
+    BOTSENTINEL SCREENSHOTS
+    ══════════════════════════════════════════════════════════════
+    2-column layout. Suggested names:
+      botsentinel-input.png   →  profile input / search UI
+      botsentinel-result.png  →  result card with confidence score
+
+    Example:
+      <img src="screenshots/botsentinel-input.png" alt="Input" />
+    ══════════════════════════════════════════════════════════════
+    -->
+    <div class="proj-shots two">
+      <div class="ss-cell">
+        <!-- <img src="screenshots/botsentinel-input.png" alt="Input UI" /> -->
+        <span class="ss-name">Profile Input</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+      <div class="ss-cell">
+        <!-- <img src="screenshots/botsentinel-result.png" alt="Result" /> -->
+        <span class="ss-name">Result &amp; Score</span>
+        <span class="ss-hint">+ screenshot</span>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div>
+        <div class="proj-flag">Project — Cybersecurity &amp; Machine Learning</div>
+        <div class="proj-title">BotSentinel</div>
+        <div class="proj-sub">Full-Stack Bot Detection &nbsp;·&nbsp; 2024</div>
+        <p class="proj-desc">
+          Detects fake and automated Twitter/X accounts using machine learning and real-time OSINT.
+          Fetches live profile data via the Twitter API, extracts 15 behavioural features, and runs
+          inference through an ensemble classifier — achieving <strong>94.7% detection accuracy</strong>
+          on 4,000 synthetic profiles.
+        </p>
+        <div class="proj-links">
+          <a href="#" class="btn-outline" style="cursor:default;opacity:0.5;">GitHub — Coming Soon</a>
+        </div>
+      </div>
+      <div>
+        <ul class="proj-features">
+          <li>15 features: follower ratio, account age, post velocity</li>
+          <li>Username entropy, text repetition, hashtag density</li>
+          <li>Random Forest + Logistic Regression ensemble</li>
+          <li>Trained on 4,000 profiles — 94.7% accuracy</li>
+          <li>Flask REST API: scraping, extraction &amp; inference in one call</li>
+          <li>Real-time confidence score &amp; signal breakdown UI</li>
+        </ul>
+        <div class="proj-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Flask</span>
+          <span class="ptag">Scikit-learn</span>
+          <span class="ptag">REST APIs</span>
+          <span class="ptag">OSINT</span>
+          <span class="ptag">Machine Learning</span>
+          <span class="ptag">Web Scraping</span>
+          <span class="ptag">HTML/CSS/JS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- CREDENTIALS -->
+<div class="wrap" id="certs">
+  <p class="sec-label reveal">Credentials</p>
+  <h2 class="reveal">Certifications <span>&amp; Activities</span></h2>
+  <div class="creds-grid reveal">
+    <div class="cred-card">
+      <div class="cred-date">August 2024</div>
+      <div class="cred-name">Ethical Hacking &amp; Cybersecurity</div>
+      <div class="cred-issuer">Supraja Technologies</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-date">2024</div>
+      <div class="cred-name">AI &amp; Life Employability Skills</div>
+      <div class="cred-issuer">Infosys</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-date">2024</div>
+      <div class="cred-name">PPT Competition Head — Cybermania 2.0</div>
+      <div class="cred-issuer">Loyola Academy Departmental Fest</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-date">2024</div>
+      <div class="cred-name">Hackathon Competitor</div>
+      <div class="cred-issuer">College Cybersecurity Hackathon — 37 teams</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div>
+      <p class="sec-label reveal">Contact</p>
+      <h2 class="contact-lead reveal">Open to <span>opportunities</span></h2>
+      <p class="contact-note reveal">
+        Seeking SOC Analyst or Security Engineer roles from May 2026.
+        Also open to internships, collaborations, and interesting projects —
+        especially in security tooling, threat detection, and backend systems.
+      </p>
+    </div>
+    <div class="contact-items reveal">
+      <a href="mailto:phillippauljames@gmail.com" class="contact-item">
+        <span class="ci-type">Email</span>
+        <span class="ci-val">phillippauljames@gmail.com</span>
+        <span class="ci-arr">→</span>
+      </a>
+      <a href="https://linkedin.com/in/philippauljames" target="_blank" class="contact-item">
+        <span class="ci-type">LinkedIn</span>
+        <span class="ci-val">philippauljames</span>
+        <span class="ci-arr">→</span>
+      </a>
+      <a href="https://github.com/phillippauljames-code" target="_blank" class="contact-item">
+        <span class="ci-type">GitHub</span>
+        <span class="ci-val">phillippauljames-code</span>
+        <span class="ci-arr">→</span>
+      </a>
+      <a href="tel:+917075594186" class="contact-item">
+        <span class="ci-type">Phone</span>
+        <span class="ci-val">+91 70755 94186</span>
+        <span class="ci-arr">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="ft">© 2025 Philip Paul James</span>
+  <span class="ft">Loyola Academy · BSc CS &amp; Cybersecurity</span>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50));
+
+  // Scroll reveal + skill bar trigger
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('visible');
+      if (e.target.id === 'skills-grid') {
+        e.target.querySelectorAll('.skill-item').forEach((el, i) => {
+          setTimeout(() => el.classList.add('animate'), i * 70);
+        });
+      }
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  const sg = document.getElementById('skills-grid');
+  if (sg) io.observe(sg);
+</script>
+</body>
+</html>
